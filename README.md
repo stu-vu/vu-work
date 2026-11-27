@@ -17,6 +17,15 @@ Everything is split into zip parts that are safe to download individually.
 | **MGT613** | Production / Operations Mgmt | audio + frames + transcript/SRT/VTT | **45/45 ✅** | ~2.1 GB | [`vu-mgt613-pack`](https://github.com/stu-vu/vu-work/releases/tag/vu-mgt613-pack) |
 | **SOC101** | Introduction to Sociology | 218 videos + OCR screen text of every video | **218/218 ✅** | ~2.2 GB | [`vu-soc101-course`](https://github.com/stu-vu/vu-work/releases/tag/vu-soc101-course) |
 
+### Mid-term preparation pack
+
+| Subject | Content | Files | Size | Release |
+|---|---|---|---|---|
+| **MGT610 / MGT611 / MGT613 / SOC101** | solved MCQs, past papers, important points — each video with transcripts (English / Roman Urdu / Urdu script / Hindi ASR) + on-screen OCR | 3,707 | 9.58 GB (5 parts) | [`vu-mids-prep`](https://github.com/stu-vu/vu-work/releases/tag/vu-mids-prep) |
+
+> 💡 For mid prep you may only need **`yt-mids-prep_TRANSCRIPTS_AND_OCR_ONLY.zip` (4.1 MB)** —
+> all 700 transcripts/OCR text files without the 9.58 GB of video.
+
 ---
 
 ## What is inside a lecture pack
@@ -37,6 +46,7 @@ Handy extras that skip the big downloads:
 - `MGT613_all_transcripts.zip` — 42 MGT613 transcripts, 2.9 MB
 - `SOC101_ALL_SCREEN_TEXT.txt` — all on-screen text of the 218-video course, 257 KB
 - `CS614_INDEX.txt` / `VU_STATUS.txt` — pack index and full status sheet
+- `yt-mids-prep_TRANSCRIPTS_AND_OCR_ONLY.zip` — every mid-prep transcript + OCR text, 4.1 MB
 
 ---
 
@@ -65,10 +75,11 @@ All packs were tested with `unzip -t` before publishing (93/93 valid, 0 corrupt)
 
 ---
 
-## Rebuilding the oversized SOC101 zip
+## Rebuilding the oversized zips
 
-`SOC101.zip` is 2.29 GB — over GitHub's 2 GiB per-asset limit — so it is posted as two parts.
-Download both, then concatenate:
+GitHub caps a single release asset at **2 GiB**, so two archives are published in parts.
+
+### SOC101.zip (2.29 GB → 2 parts)
 
 ```bash
 cat SOC101_part01_of_02.zip SOC101_part02_of_02.zip > SOC101.zip        # Linux/macOS
@@ -77,6 +88,14 @@ cmd /c copy /b SOC101_part01_of_02.zip+SOC101_part02_of_02.zip SOC101.zip   # Wi
 
 Result is byte-identical to the original:
 SHA-256 `13d385419c253f3d650e4431b706fab0`.
+
+### yt-mids-prep_ALL.zip (9.58 GB → 5 parts)
+
+```bash
+cat yt-mids-prep_ALL_part0{1,2,3,4,5}_of_05.zip > yt-mids-prep_ALL.zip
+```
+
+Expected size **9,581,877,507 bytes**, MD5 `0df444f6483e5aa385f72c46eba92300`.
 
 ---
 
